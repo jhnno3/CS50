@@ -1,0 +1,28 @@
+{%  extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Shares</th>
+                <th scope="col">Price</th>
+                <th scope="col">Transacted</th>
+            </tr>
+        </thead>
+        {% for record in records %}
+
+            <tr>
+                <td>{{ record.symbol }}</td>
+                <td>{{ record.quantity }}</td>
+                <td>{{ record.price | usd }}</td>
+                <td>{{ record.time }}</td>
+            </tr>
+
+        {% endfor %}
+    </table>
+{% endblock %}

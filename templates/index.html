@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block main %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Name</th>
+                <th scope="col">Shares</th>
+                <th scope="col">Price</th>
+                <th scope="col">TOTAL</th>
+            </tr>
+        </thead>
+        {% for current in portfolio %}
+
+            <tr>
+                <td>{{ current.symbol }}</td>
+                <td>{{ current.name }}</td>
+                <td>{{ current.shares }}</td>
+                <td>{{ current.price | usd }}</td>
+                <td>{{ current.total | usd }}</td>
+            </tr>
+
+        {% endfor %}
+
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <th>Cash</th>
+            <td>{{ cash | usd }}</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <th scope="col">TOTAL</th>
+            <td>{{ grand_total | usd }}</td>
+        </tr>
+    </table>
+{% endblock %}
